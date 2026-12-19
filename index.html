@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#07020f" />
+    <meta name="description" content="インフレラッシュ — ゲートを抜けて桁が壊れるまで増やせ。" />
+    <title>インフレラッシュ | INFLATION RUSH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Orbitron:wght@600;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235ffbf1'/%3E%3Cstop offset='1' stop-color='%23ff59d6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2307020f'/%3E%3Cpath d='M16 46 L32 14 L48 46 Z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='38' r='4' fill='%2307020f'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+
+      <!-- ============ HUD ============ -->
+      <div id="hud" class="hud hidden">
+        <div class="hud-top">
+          <div class="hud-left">
+            <div class="stage-pill"><span class="stage-label">STAGE</span><span id="hud-stage" class="stage-num">1</span></div>
+            <div class="best-line"><span>BEST</span> <b id="hud-best">0</b></div>
+          </div>
+          <div class="hud-center">
+            <div id="hud-count" class="count">10</div>
+            <div class="count-sub"><span id="hud-digit">2桁</span><span id="hud-cps" class="cps"></span></div>
+          </div>
+          <div class="hud-right">
+            <div class="coin-pill">
+              <svg viewBox="0 0 24 24" class="ico coin-ico"><circle cx="12" cy="12" r="9" fill="#ffd24a" stroke="#fff6c4" stroke-width="2"/><text x="12" y="16" font-size="11" font-weight="900" text-anchor="middle" fill="#8a5200">¥</text></svg>
+              <b id="hud-coins">0</b>
+            </div>
+            <button id="btn-pause" class="icon-btn" aria-label="ポーズ">
+              <svg viewBox="0 0 24 24"><rect x="7" y="5" width="3.6" height="14" rx="1.4" fill="currentColor"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.4" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="fever-wrap">
+            <div class="fever-label"><span>FEVER</span><span id="fever-pct">0%</span></div>
+            <div class="fever-bar"><div id="fever-fill" class="fever-fill"></div><div class="fever-shine"></div></div>
+          </div>
+          <div id="combo-pill" class="combo-pill hidden"><span class="combo-n">0</span><span class="combo-l">COMBO</span></div>
+        </div>
+
+        <div id="od-banner" class="od-banner hidden"><span>OVERDRIVE</span><small>ゲート効果 ×2</small></div>
+        <div id="tip" class="tip hidden">ドラッグで左右に移動 → ゲートを選べ</div>
+      </div>
+
+      <!-- ============ TITLE ============ -->
+      <section id="screen-title" class="screen title-screen">
+        <div class="bg-orb orb-a"></div>
+        <div class="bg-orb orb-b"></div>
+        <div class="bg-grid"></div>
+        <div class="title-content">
+          <div class="logo-wrap">
+            <div class="logo-sub">INFLATION&nbsp;RUSH</div>
+            <h1 class="logo">
+              <span class="logo-main">インフレ</span><span class="logo-accent">ラッシュ</span>
+            </h1>
+            <div class="tagline">桁が壊れるまで、増やせ。</div>
+          </div>
+
+          <div class="hero-unit">
+            <canvas id="title-unit" width="300" height="300"></canvas>
+            <div class="hero-ring"></div>
+          </div>
+
+          <div class="title-stats">
+            <div class="tstat"><span>最高ステージ</span><b id="t-best-stage">-</b></div>
+            <div class="tstat"><span>最大記録</span><b id="t-best-count">-</b></div>
+            <div class="tstat"><span>総コイン</span><b id="t-total-coins">-</b></div>
+          </div>
+
+          <button id="btn-start" class="btn btn-primary btn-xl">
+            <span class="btn-glow"></span>
+            <span class="btn-label">ゲームスタート</span>
+            <span class="btn-sub">TAP TO INFLATE</span>
+          </button>
+
+          <button id="btn-home" class="btn btn-ghost">強化・進化へ</button>
+
+          <div class="title-footer">
+            <button id="btn-sound-title" class="chipbtn"><span id="sound-icon-title">🔊</span> サウンド</button>
+            <button id="btn-howto" class="chipbtn">遊び方</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HOME ============ -->
+      <section id="screen-home" class="screen home-screen hidden">
+        <div class="bg-orb orb-c"></div>
+        <header class="home-head">
+          <button id="btn-home-back" class="icon-btn ghost" aria-label="戻る">
+            <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="home-title">強化ラボ</div>
+          <div class="currencies">
+            <div class="cur coin"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="9" fill="#ffd24a" stroke="#fff6c4" stroke-width="2"/><text x="12" y="16" font-size="11" font-weight="900" text-anchor="middle" fill="#8a5200">¥</text></svg><b id="home-coins">0</b></div>
+            <div class="cur star"><svg viewBox="0 0 24 24" class="ico"><path d="M12 2l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.4 6.2 19.8l1.6-6.6L2.6 8.8l6.8-.5z" fill="#b18cff"/></svg><b id="home-stardust">0</b></div>
+          </div>
+        </header>
+
+        <nav class="tabs">
+          <button class="tab active" data-tab="upgrade">強化</button>
+          <button class="tab" data-tab="evolve">進化</button>
+          <button class="tab" data-tab="rebirth">転生</button>
+        </nav>
+
+        <div class="home-body">
+          <div id="tab-upgrade" class="tab-panel active">
+            <div class="panel-hint">コインで永久強化。次のランから効く。</div>
+            <div id="upgrade-list" class="upgrade-list"></div>
+          </div>
+
+          <div id="tab-evolve" class="tab-panel">
+            <div class="unit-stage">
+              <div class="unit-preview">
+                <div class="unit-glow"></div>
+                <canvas id="unit-canvas" width="480" height="480"></canvas>
+                <div class="unit-ring"></div>
+              </div>
+              <div class="unit-name" id="unit-name">スライム</div>
+              <div class="unit-lv">Lv.<b id="unit-lv">1</b> / 61</div>
+              <div class="unit-mult">全体倍率 <b id="unit-mult">×1.00</b></div>
+              <div class="tier-track"><div id="tier-fill" class="tier-fill"></div></div>
+              <div class="tier-note" id="tier-note">あと12レベルで進化</div>
+            </div>
+            <div class="unit-stats">
+              <div class="usr"><span>初期ユニット</span><b id="us-start">10</b></div>
+              <div class="usr"><span>全体倍率</span><b id="us-global">×1.00</b></div>
+              <div class="usr"><span>コイン効率</span><b id="us-coin">×1.00</b></div>
+              <div class="usr"><span>クリティカル</span><b id="us-crit">0%</b></div>
+              <div class="usr"><span>星屑ボーナス</span><b id="us-star">+0%</b></div>
+            </div>
+            <button id="btn-evolve" class="btn btn-primary">
+              <span class="btn-glow"></span>
+              <span class="btn-label">進化させる</span>
+              <span class="btn-sub"><svg viewBox="0 0 24 24" class="ico inline"><circle cx="12" cy="12" r="9" fill="#ffd24a" stroke="#fff6c4" stroke-width="2"/><text x="12" y="16" font-size="11" font-weight="900" text-anchor="middle" fill="#8a5200">¥</text></svg> <span id="evolve-cost">55</span></span>
+            </button>
+          </div>
+
+          <div id="tab-rebirth" class="tab-panel">
+            <div class="rebirth-card">
+              <div class="rebirth-icon">✧</div>
+              <h3>転生</h3>
+              <p>強化とコインをリセットして、<b class="star-txt">星屑</b>を得る。<br />星屑1個ごとに <b>全体効果 +3%</b> が永久に積み上がる。</p>
+              <div class="rebirth-gain">獲得予定 <b id="rebirth-gain">0</b> 星屑</div>
+              <div class="rebirth-need" id="rebirth-need">最高ステージ12で解放</div>
+              <button id="btn-rebirth" class="btn btn-danger">転生する</button>
+              <div class="rebirth-note">※進化レベルと記録は引き継がれます</div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="home-foot">
+          <div class="next-stage">NEXT <b id="home-stage">1</b></div>
+          <button id="btn-play" class="btn btn-primary btn-play">
+            <span class="btn-glow"></span>
+            <span class="btn-label">挑戦する</span>
+          </button>
+        </footer>
+      </section>
+
+      <!-- ============ RESULT ============ -->
+      <section id="screen-result" class="screen result-screen hidden">
+        <div class="bg-orb orb-a"></div>
+        <div class="result-card">
+          <div class="result-head">
+            <div class="result-kicker" id="result-kicker">RUN COMPLETE</div>
+            <h2 class="result-title" id="result-title">RESULT</h2>
+          </div>
+          <div class="result-main">
+            <div class="result-label">最大到達数</div>
+            <div class="result-count" id="result-count">0</div>
+            <div class="result-digit" id="result-digit">0桁</div>
+          </div>
+          <div class="result-rows">
+            <div class="rrow"><span>到達ステージ</span><b id="result-stage">1</b></div>
+            <div class="rrow"><span>ゲート通過</span><b id="result-gates">0</b></div>
+            <div class="rrow"><span>最大コンボ</span><b id="result-combo">0</b></div>
+            <div class="rrow big"><span>獲得コイン</span><b id="result-coins">0</b></div>
+          </div>
+          <div id="result-record" class="record-badge hidden">NEW RECORD!</div>
+          <div class="result-actions">
+            <button id="btn-retry" class="btn btn-primary"><span class="btn-glow"></span><span class="btn-label">もう一度</span></button>
+            <button id="btn-result-home" class="btn btn-ghost">強化する</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ OVERLAYS ============ -->
+      <div id="overlay-pause" class="overlay hidden">
+        <div class="modal">
+          <h3>PAUSE</h3>
+          <button id="btn-resume" class="btn btn-primary"><span class="btn-glow"></span><span class="btn-label">再開する</span></button>
+          <button id="btn-sound-pause" class="btn btn-ghost btn-row"><span><span id="sound-icon-pause">🔊</span> サウンド ON/OFF</span></button>
+          <button id="btn-quit" class="btn btn-ghost danger">ホームへ戻る</button>
+        </div>
+      </div>
+
+      <div id="overlay-revive" class="overlay hidden">
+        <div class="modal revive">
+          <div class="revive-kicker">CONTINUE?</div>
+          <h3>まだ終われない</h3>
+          <p>コインを払って復活。<br />群衆が戻ってくる。</p>
+          <button id="btn-revive" class="btn btn-primary">
+            <span class="btn-glow"></span>
+            <span class="btn-label">復活する</span>
+            <span class="btn-sub"><svg viewBox="0 0 24 24" class="ico inline"><circle cx="12" cy="12" r="9" fill="#ffd24a" stroke="#fff6c4" stroke-width="2"/><text x="12" y="16" font-size="11" font-weight="900" text-anchor="middle" fill="#8a5200">¥</text></svg> <span id="revive-cost">200</span></span>
+          </button>
+          <button id="btn-giveup" class="btn btn-ghost danger">あきらめて結果へ</button>
+        </div>
+      </div>
+
+      <div id="overlay-howto" class="overlay hidden">
+        <div class="modal howto">
+          <h3>遊び方</h3>
+          <ul class="howto-list">
+            <li><b>1</b> 画面をドラッグして左右に移動</li>
+            <li><b>2</b> 左右どちらかのゲートを通って人数を増やす</li>
+            <li><b>3</b> ×ゲートを連続で通すと FEVER → OVERDRIVE</li>
+            <li><b>4</b> ステージ最後の壁をぶち破れば次へ</li>
+            <li><b>5</b> コインで強化・進化・転生して無限に強くなる</li>
+          </ul>
+          <button id="btn-howto-close" class="btn btn-primary"><span class="btn-glow"></span><span class="btn-label">わかった</span></button>
+        </div>
+      </div>
+
+      <div id="toast-layer" class="toast-layer"></div>
+
+      <div id="fps" class="fps hidden">60</div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
