@@ -112,6 +112,14 @@ function goTitle() {
 /*  イベント接続                                                 */
 /* ------------------------------------------------------------ */
 
+function buzz(pattern: number | number[]) {
+  try {
+    navigator.vibrate?.(pattern);
+  } catch {
+    /* 非対応環境は無視 */
+  }
+}
+
 function wireEvents(g: Game) {
   g.events = {
     onGate(pair, gate, result, delta, crit, golden) {
@@ -122,6 +130,7 @@ function wireEvents(g: Game) {
       ui.popCount(crit || golden || delta.l > 0.7);
       audio.setIntensity(0.35 + g.heat * 0.65);
       if (golden || crit) audio.crit();
+      buzz(golden || crit ? [10, 24, 20] : 8);
     },
     onMega(pair) {
       void pair;
@@ -130,6 +139,7 @@ function wireEvents(g: Game) {
       void h;
       void lost;
       audio.explode(0.6);
+      buzz([26, 18, 26]);
       audio.setIntensity(0.3 + g.heat * 0.6);
       ui.toast('障害物！ −30%', 'warn', 1100);
     },
@@ -137,10 +147,12 @@ function wireEvents(g: Game) {
       audio.coin(Math.random() * 7);
     },
     onBossHit() {
+      buzz([90, 60, 140]);
       audio.explode(1.6);
       audio.gameOver();
     },
     onBossBreak() {
+      buzz([40, 50, 90]);
       audio.explode(1.4);
       audio.levelUp();
       audio.crowd(1.6);
