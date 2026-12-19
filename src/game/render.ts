@@ -243,11 +243,8 @@ export class Renderer {
     this.drawCoins(ctx, game);
     this.drawHazards(ctx, game);
 
-    /* ゲート（前方） */
+    /* ゲート＋ボス壁（奥から手前の順で描く） */
     this.drawGates(ctx, game);
-
-    /* ボス壁 */
-    this.drawBoss(ctx, game);
 
     /* 群衆 */
     this.drawCrowd(ctx, game);
@@ -536,8 +533,15 @@ export class Renderer {
 
   private drawGates(ctx: CanvasRenderingContext2D, game: Game) {
     const list = game.gates;
+    const boss = game.boss;
+    let bossDrawn = !boss || boss.dead;
     for (let i = list.length - 1; i >= 0; i--) {
       const p = list[i];
+      // ボス壁はゲートより奥なら先に描く（手前のゲートが壁を隠す）
+      if (!bossDrawn && boss && boss.z > p.z) {
+        this.drawBoss(ctx, game);
+        bossDrawn = true;
+      }
       if (p.resolved) continue; // 通過したゲートは即座に消す（カメラに張り付くのを防ぐ）
       const dz0 = p.z - this.camZ;
       if (dz0 < 3) continue;
@@ -745,6 +749,7 @@ export class Renderer {
         ctx.globalCompositeOperation = 'source-over';
       }
     }
+    if (!bossDrawn) this.drawBoss(ctx, game);
   }
 
   /* ---------------------------------------------------------- */
@@ -989,7 +994,7 @@ export class Renderer {
     for (const c of game.coins) {
       if (c.taken) continue;
       const dz = c.z - this.camZ;
-      if (dz < 0.6 || dz > 90) continue;
+      if (dz < 2.6 || dz > 90) continue;
       const y = 0.85 + Math.sin(c.t * 3 + c.ws) * 0.16;
       const p = this.project(c.x, y, c.z);
       if (!p) continue;
