@@ -324,7 +324,7 @@ img,svg{display:block}
 .up-name{display:flex;align-items:baseline;gap:8px}
 .up-name b{font-size:13px;font-weight:500;letter-spacing:.1em;color:var(--ink)}
 .up-name span{font-family:var(--font-num);font-size:8px;letter-spacing:.16em;color:var(--gold-3)}
-.up-desc{margin-top:5px;font-size:10px;line-height:1.55;color:var(--muted);letter-spacing:.02em}
+.up-desc{line-break:strict;word-break:auto-phrase;margin-top:5px;font-size:10px;line-height:1.55;color:var(--muted);letter-spacing:.02em}
 .up-pips{display:flex;gap:3px;margin-top:8px}
 .up-pips i{width:11px;height:2px;border-radius:2px;background:rgba(255,255,255,.1)}
 .up-pips i.on{background:var(--gold);box-shadow:0 0 6px rgba(232,192,136,.5)}
@@ -358,7 +358,7 @@ img,svg{display:block}
 .domain-name{display:flex;align-items:baseline;gap:8px}
 .domain-name b{font-family:var(--font-jp);font-size:16px;font-weight:500;letter-spacing:.06em;color:var(--ink)}
 .domain-name span{font-family:var(--font-num);font-size:7.5px;letter-spacing:.2em;color:var(--gold-3)}
-.domain-desc{margin-top:4px;font-size:9.5px;line-height:1.55;color:var(--muted)}
+.domain-desc{line-break:strict;word-break:auto-phrase;margin-top:4px;font-size:9.5px;line-height:1.55;color:var(--muted)}
 .domain-meta{display:flex;gap:10px;margin-top:7px;font-size:8px;letter-spacing:.1em;color:var(--dim)}
 .domain-meta b{color:var(--gold);font-weight:500}
 .domain-state{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--dim);font-size:13px}
@@ -426,7 +426,7 @@ img,svg{display:block}
 .slider::before{content:"";position:absolute;left:0;right:0;height:2px;background:rgba(255,255,255,.1);border-radius:2px}
 .slider i{position:absolute;left:0;height:2px;background:linear-gradient(90deg,var(--gold-3),var(--gold));border-radius:2px}
 .slider b{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 10px rgba(232,192,136,.6);transform:translateX(-50%)}
-.set-note{font-size:8.5px;line-height:1.8;color:var(--dim);letter-spacing:.02em;padding:14px 4px 0}
+.set-note{line-break:strict;word-break:auto-phrase;font-size:8.5px;line-height:1.8;color:var(--dim);letter-spacing:.02em;padding:14px 4px 0}
 .btn-text{display:flex;align-items:center;justify-content:center;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.08);font-size:11px;letter-spacing:.16em;color:var(--muted);width:100%;margin-top:8px}
 .btn-text.danger{color:var(--danger);border-color:rgba(255,111,136,.24)}
 .credit-line{font-size:8.5px;line-height:1.9;color:var(--dim);text-align:center;padding:20px 6px 8px}
