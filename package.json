@@ -1,0 +1,21 @@
+{
+  "name": "mass-rush",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MASS RUSH - chain-expansion runner",
+  "scripts": {
+    "build": "node tools/embed.mjs && node tools/build.mjs",
+    "test": "node tools/test-build.mjs && node --test \".test-build/*.test.mjs\"",
+    "preview": "node tools/serve.mjs"
+  },
+  "dependencies": {
+    "@types/three": "^0.160.0",
+    "esbuild": "^0.24.2",
+    "three": "^0.160.0",
+    "typescript": "^5.7.3"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "^138.0.2",
+    "puppeteer-core": "^24.31.0"
+  }
+}

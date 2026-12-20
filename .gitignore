@@ -1,0 +1,13 @@
+# dependencies & build output
+node_modules/
+dist/
+.test-build/
+src/generated/
+
+# scratch / regenerable test artifacts
+tmp-shots/
+tmp-assets/
+*.tmp.mjs
+
+# os noise
+.DS_Store
