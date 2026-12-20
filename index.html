@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#05040b" />
+<meta name="color-scheme" content="dark" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="星列" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="description" content="星列 — ASTRAL PROCESSION。星霊の行列を導き、桁を超えて天頂へ。" />
+<title>星列 — ASTRAL PROCESSION</title>
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<link rel="stylesheet" href="/src/ui/style.css" />
+</head>
+<body>
+<div id="app" aria-hidden="false">
+  <canvas id="scene" aria-label="星列の世界"></canvas>
+
+  <div id="ui">
+    <div id="grain" aria-hidden="true"></div>
+    <div id="vignette" aria-hidden="true"></div>
+
+    <!-- boot -->
+    <section id="boot" class="screen">
+      <div class="boot-rays" aria-hidden="true"></div>
+      <div class="boot-inner">
+        <div class="boot-rule"></div>
+        <h1 class="boot-title"><span>星</span><span>列</span></h1>
+        <p class="boot-en">ASTRAL PROCESSION</p>
+        <div class="boot-progress"><i></i></div>
+        <p class="boot-hint" id="boot-hint">共鳴を待つ</p>
+      </div>
+      <div class="boot-foot">
+        <span class="mono">SEIRETSU</span><span class="boot-dot"></span><span class="mono">A NEW PROCESSION</span>
+      </div>
+    </section>
+
+    <!-- home -->
+    <section id="home" class="screen is-hidden" aria-label="ホーム">
+      <header class="home-top">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 1.6 14.4 9l7.4 2.4-7.4 2.4L12 21.2 9.6 13.8 2.2 11.4 9.6 9Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><circle cx="12" cy="11.4" r="2.1" fill="currentColor"/></svg>
+          </span>
+          <span class="brand-word">SEIRETSU</span>
+          <span class="brand-line"></span>
+          <span class="brand-jp">星列</span>
+        </div>
+        <div class="home-res">
+          <button class="res-chip interactive" id="chip-dust" aria-label="星屑">
+            <i class="ic-dust" aria-hidden="true"></i><b id="home-dust">0</b>
+          </button>
+          <button class="res-chip is-crown interactive" id="chip-crown" aria-label="星冠">
+            <i class="ic-crown" aria-hidden="true"></i><b id="home-crown">0</b>
+          </button>
+        </div>
+      </header>
+
+      <div class="home-body">
+        <div class="home-hero">
+          <p class="hero-eyebrow"><span></span>第 <b id="home-depth-num">一</b> 星域<span></span></p>
+          <h2 class="hero-title"><span class="hero-jp">星</span><span class="hero-jp">列</span></h2>
+          <p class="hero-sub">星霊を導き、桁を超えて天頂へ。</p>
+          <div class="hero-record">
+            <span class="rec-label">最高群衆</span>
+            <span class="rec-val num" id="home-best">—</span>
+          </div>
+        </div>
+
+        <div class="home-launch">
+          <button class="btn-launch interactive" id="btn-launch">
+            <span class="launch-sheen" aria-hidden="true"></span>
+            <span class="launch-glyph" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 17.9 14.1 28.5 16 17.9 17.9 16 28.5 14.1 17.9 3.5 16 14.1 14.1Z" fill="currentColor" opacity=".9"/></svg>
+            </span>
+            <span class="launch-text">
+              <b>巡行を始める</b>
+              <em id="home-depth-name">黎明の回廊</em>
+            </span>
+            <span class="launch-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="launch-foot">
+            <button class="mini-link interactive" id="btn-daily"><i class="ic-dust"></i><span>星巡りの贈り</span><em id="daily-dot"></em></button>
+            <button class="mini-link interactive" id="btn-how"><span>遊び方</span></button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="dock interactive" aria-label="メニュー">
+        <button class="dock-item is-active" data-panel="upgrades">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2 14 9l5.8 2-5.8 2L12 20.8 10 13 4.2 11 10 9Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+          <span>強化</span>
+        </button>
+        <button class="dock-item" data-panel="domains">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.1"/><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.1"/><path d="M12 3.6v3M12 17.4v3M3.6 12h3M17.4 12h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+          <span>星図</span>
+        </button>
+        <button class="dock-item" data-panel="records">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6 4.4h12v5.2a6 6 0 0 1-12 0Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M12 15.6v4M8.6 19.6h6.8M6 6H3.8v1.6a4 4 0 0 0 4 4M18 6h2.2v1.6a4 4 0 0 1-4 4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+          <span>星勲</span>
+        </button>
+        <button class="dock-item" data-panel="settings">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5h9M17 7.5h3M4 16.5h3M11 16.5h9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="15" cy="7.5" r="2.2" stroke="currentColor" stroke-width="1.1"/><circle cx="9" cy="16.5" r="2.2" stroke="currentColor" stroke-width="1.1"/></svg>
+          <span>設定</span>
+        </button>
+        <i class="dock-glint" aria-hidden="true"></i>
+      </nav>
+    </section>
+
+    <!-- in-run hud -->
+    <section id="hud" class="screen is-hidden" aria-label="巡行">
+      <div class="hud-top">
+        <div class="hud-left">
+          <div class="depth-tag"><span>第</span><b id="hud-depth">一</b><span>域</span></div>
+          <div class="depth-name" id="hud-depth-name">黎明の回廊</div>
+        </div>
+        <div class="crowd-block">
+          <div class="crowd-label">星霊の群衆</div>
+          <div class="crowd-value"><span class="num" id="hud-crowd">1</span><span class="crowd-unit" id="hud-unit"></span></div>
+          <div class="crowd-mult" id="hud-mult"><i>×</i><b id="hud-mult-num">1.00</b><em id="hud-mult-note">共鳴待ち</em></div>
+        </div>
+        <div class="hud-right">
+          <button class="icon-btn interactive" id="btn-pause" aria-label="一時停止">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="hud-progress" aria-hidden="true">
+        <div class="hp-rail"><i id="hp-fill"></i><span id="hp-mark"></span></div>
+        <div class="hp-label"><span>星路程</span><b id="hp-dist">0</b><em>m</em></div>
+      </div>
+
+      <div class="hud-stardust"><i class="ic-dust"></i><b id="hud-dust">0</b></div>
+
+      <div class="hud-bottom">
+        <div class="resonance" id="resonance">
+          <div class="reso-label"><span>星脈</span><em id="reso-note">共鳴を集めよ</em></div>
+          <div class="reso-pips" id="reso-pips"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="hud-hint" id="hud-hint">指を滑らせて星霊を導く</div>
+      </div>
+
+      <div class="hud-center" id="hud-center" aria-live="polite">
+        <div class="announce" id="announce">
+          <span class="announce-kicker" id="announce-kicker">星脈解放</span>
+          <b class="announce-text" id="announce-text">星狂</b>
+        </div>
+      </div>
+
+      <div class="float-gain" id="float-gain" aria-hidden="true"></div>
+      <div class="fever-frame" id="fever-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </section>
+
+    <!-- sheets -->
+    <div id="sheet-scrim" class="is-hidden"></div>
+    <section id="sheet" class="sheet is-hidden" role="dialog" aria-modal="true" aria-label="パネル">
+      <div class="sheet-grip interactive" id="sheet-grip"><i></i></div>
+      <div class="sheet-head">
+        <div>
+          <p class="sheet-kicker" id="sheet-kicker">SANCTUM</p>
+          <h3 class="sheet-title" id="sheet-title">星の器</h3>
+        </div>
+        <button class="icon-btn interactive" id="sheet-close" aria-label="閉じる">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body" id="sheet-body"></div>
+    </section>
+
+    <!-- pause -->
+    <div id="pause" class="overlay is-hidden">
+      <div class="pause-card">
+        <p class="pause-kicker">PAUSE</p>
+        <h3 class="pause-title">巡行を止める</h3>
+        <p class="pause-sub">ここまでの星霊は帰還の際に星屑へ還ります。</p>
+        <button class="btn-primary interactive" id="btn-resume"><span>巡行を続ける</span></button>
+        <button class="btn-ghost interactive" id="btn-retreat"><span>帰還する</span></button>
+        <div class="pause-audio">
+          <button class="toggle-pill interactive" id="pause-music" aria-label="音楽"><i></i><span>音楽</span></button>
+          <button class="toggle-pill interactive" id="pause-sfx" aria-label="効果音"><i></i><span>音響</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- results -->
+    <div id="results" class="overlay is-hidden">
+      <div class="result-card">
+        <div class="result-crest" id="result-crest"><span id="grade">S</span></div>
+        <p class="result-kicker" id="result-kicker">天頂帰還</p>
+        <h3 class="result-title" id="result-title">帰還</h3>
+        <p class="result-sub" id="result-sub">星霊は星屑となり、次の巡行へ。</p>
+
+        <div class="peak">
+          <span class="peak-label">最大群衆</span>
+          <div class="peak-value"><span class="num" id="result-peak">0</span><span class="peak-unit" id="result-peak-unit"></span></div>
+        </div>
+
+        <div class="result-rows">
+          <div class="rrow"><span>星路程</span><b><span id="result-dist">0</span><em>m</em></b></div>
+          <div class="rrow"><span>潜った深さ</span><b id="result-depth">第一域</b></div>
+          <div class="rrow"><span>星門通過</span><b id="result-gates">0</b></div>
+          <div class="rrow"><span>星脈解放</span><b id="result-fever">0</b></div>
+          <div class="rrow is-reward"><span>星屑</span><b class="dust"><i class="ic-dust"></i><span id="result-dust">0</span></b></div>
+          <div class="rrow is-reward" id="row-crown" style="display:none"><span>星冠</span><b class="crown"><i class="ic-crown"></i><span id="result-crown">0</span></b></div>
+        </div>
+
+        <div class="unlock-card is-hidden" id="unlock-card">
+          <span class="unlock-kicker">新たな星域</span>
+          <b id="unlock-name">深碧の海溝</b>
+          <em>星図にて開放</em>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn-primary interactive" id="btn-again"><span>再び巡行</span></button>
+          <button class="btn-ghost interactive" id="btn-home"><span>星図へ戻る</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- offline / daily -->
+    <div id="gift" class="overlay is-hidden">
+      <div class="gift-card">
+        <p class="gift-kicker" id="gift-kicker">星の余滴</p>
+        <h3 class="gift-title" id="gift-title">巡行の余韻</h3>
+        <p class="gift-sub" id="gift-sub">離れていた間、星霊たちが星屑を集めていました。</p>
+        <div class="gift-amount"><i class="ic-dust"></i><b id="gift-amount">0</b></div>
+        <button class="btn-primary interactive" id="btn-gift"><span>受け取る</span></button>
+      </div>
+    </div>
+
+    <!-- how to play -->
+    <div id="how" class="overlay is-hidden">
+      <div class="how-card">
+        <p class="how-kicker">HOW TO GUIDE</p>
+        <h3 class="how-title">星霊の導き方</h3>
+        <div class="how-steps">
+          <div class="how-step"><span class="how-num">一</span><div><b>指を滑らせる</b><p>画面のどこでも、触れたまま左右へ。星霊は指に追従します。キーボードは ← → / A D。</p></div></div>
+          <div class="how-step"><span class="how-num">二</span><div><b>星門をくぐる</b><p>左右の門の一方を選ぶと、その加護が群衆に作用します。中央の隙間は空振りになるため注意。</p></div></div>
+          <div class="how-step"><span class="how-num">三</span><div><b>星脈を満たす</b><p>加護を重ねると星脈が灯り、やがて「星狂」が解放。すべての加護が倍加します。</p></div></div>
+          <div class="how-step"><span class="how-num">四</span><div><b>天頂へ、そして輪廻</b><p>最果ての天頂門へ到達すると帰還。得た星屑で星の器を強化し、より深い星域へ。</p></div></div>
+        </div>
+        <button class="btn-primary interactive" id="btn-how-close"><span>理解した</span></button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <div id="rotate-hint" aria-hidden="true">
+      <div class="rh-inner"><span>端末を縦に戻してください</span></div>
+    </div>
+    <div id="fatal" class="is-hidden"><div><h2>描画を開始できませんでした</h2><p>WebGL 2 に対応したブラウザでお試しください。</p></div></div>
+  </div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "seiretsu",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "星列 SEIRETSU — Astral Procession",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@fontsource/sora": "^5.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/shippori-mincho": "^5.3.1",
+    "@fontsource/zen-kaku-gothic-new": "^5.3.1",
+    "vite": "^8.4.4"
+  }
+}
