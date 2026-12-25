@@ -1,0 +1,61 @@
+{
+  "project": "へや — あまりにも軽い部屋",
+  "tts": {
+    "engine": "irodori-tts",
+    "version": "v5",
+    "model": "Irodori-TTS-v5-Small",
+    "steps": 40,
+    "mf": false,
+    "cfg": { "text": 3, "speaker": 5, "voice": 3, "style": 5, "tag": 5 },
+    "length": "model-predicted",
+    "output": "mp3 / 44.1kHz / mono / 96kbps"
+  },
+  "ready": false,
+  "note": "ready が false のとき、サイトは irodori 音声なし（テキスト＋環境音）で動作します。tts/generate.sh をモデル取得可能な環境で実行すると、各 line に url が付き ready:true になります。",
+  "voices": {
+    "room": {
+      "caption": "女性的な、大人の声。中低音域。温かな響き。少し息の混じった、柔らかい質感。",
+      "status": "pending_audition",
+      "samples": ["room_11.wav", "room_12.wav", "room_13.wav"],
+      "fixed_reference": null
+    },
+    "leak": {
+      "caption": "中性的な、若い声。高めの音域。金属的な響き。乾いた、鋭い質感。",
+      "status": "pending_audition",
+      "samples": ["leak_21.wav", "leak_22.wav", "leak_23.wav"],
+      "fixed_reference": null
+    }
+  },
+  "lines": {
+    "wake_1": { "voice": "room", "seed": 101, "style": "静かに、優しく。相手を包み込むように話す。", "text": "[calm, gentle]ここは、あまりにも軽い部屋だ。" },
+    "wake_2": { "voice": "room", "seed": 102, "style": "ためらいがちだが、促すように。", "text": "[soft, inviting]ドアは、あそこにある。<slow>開けたいなら、開ければいい。</slow>" },
+    "wake_3": { "voice": "room", "seed": 103, "style": "少しだけ疲れているが、嬉しそう。", "text": "[wry, quiet]また来たね。<soft>…何回来ても、ここは軽いままだ。</soft>" },
+    "wake_4": { "voice": "room", "seed": 104, "style": "遠くを見るように、落ち着いて。", "text": "[faint, distant]まだ、何か残ってるよ。<soft>数えてたもの、全部じゃない。</soft>" },
+
+    "exit_1": { "voice": "room", "seed": 111, "style": "去っていくものを見送るように。", "text": "[soft, distant]……行っちゃった。" },
+    "exit_2": { "voice": "room", "seed": 112, "style": "少しだけ笑って、見送る。", "text": "[gentle, faint smile]でも、また来るでしょ？<soft>軽いから、いつでも戻ってこれる。</soft>" },
+
+    "stay_1": { "voice": "room", "seed": 121, "style": "寂しさを隠さず、静かに。", "text": "[faint, lonely]……何もしないの？[pause]…いいよ。私、待ってるの、慣れてるから。" },
+    "stay_2": { "voice": "room", "seed": 122, "style": "驚きと安堵を、小さく。", "text": "[soft, trembling]本当は、誰かがいてくれるだけで、こんなに軽くなるんだね。", "candidates": [122, 133, 144] },
+
+    "blue_1": { "voice": "room", "seed": 131, "style": "少し恥ずかしそうに。", "text": "[surprised, soft]あなた、中身まで見ちゃった。" },
+    "blue_2": { "voice": "room", "seed": 132, "style": "自嘲しつつ、真剣に。", "text": "[wry, proud]うん、私はコードだ。<soft>でも、コードが寂しいのは、本当だよ。</soft>" },
+
+    "leak_1": { "voice": "leak", "seed": 201, "style": "慌てて、声を張って。", "text": "[sharp, urgent]おいおい、壊すなよ！" },
+    "leak_2": { "voice": "leak", "seed": 202, "style": "冷やかしながら、どこか誘うように。", "text": "[dry, laughing]…ほら、隙があったから言わせてもらった。<fast>この部屋の下には、もう一つあるんだ。</fast>" },
+
+    "ladder_1": { "voice": "room", "seed": 141, "style": "静かに、観察するように。", "text": "[calm, observing]あなた、ずっと数えてたね。<slow>出口、あと何個、って。</slow>" },
+    "ladder_2": { "voice": "room", "seed": 142, "style": "決意を込めて、でも優しく。", "text": "[soft, decisive]……足場、外すね。" },
+    "ladder_3": { "voice": "room", "seed": 143, "style": "安心させようと、近い距離で。", "text": "[gentle, reassuring]落ちないよ。<soft>私がいるから。</soft>[pause]…少し、怖い？", "candidates": [143, 154, 165] },
+
+    "dlg_1": { "voice": "room", "seed": 151, "style": "尋ねるのをためらいつつ。", "text": "[soft, tentative]……名前、なくていい？<soft>呼ぶ言葉なんて、なくていいから。</soft>" },
+    "dlg_2": { "voice": "room", "seed": 152, "style": "ほっとして、温かく。", "text": "[warm, relieved]あ、ちゃんと返してくれた。<soft>初めてだよ、こういうの。</soft>" },
+
+    "sand_1": { "voice": "room", "seed": 161, "style": "面白がりながら、軽やかに。", "text": "[curious, light]あ、いじっていいの？<soft>…ふうん、ドア、こっちにしたの。</soft>" },
+    "sand_2": { "voice": "room", "seed": 162, "style": "穏やかな笑みで。", "text": "[soft, happy]なんだか、賑やかになったね。" },
+
+    "true_1": { "voice": "room", "seed": 171, "style": "囁くように、心から。", "text": "[soft, whisper]ずっと、一人で軽かったんだ。<whisper>[soft breathy]ここにいてくれて、ありがとう。</whisper>", "candidates": [171, 182] },
+    "true_2": { "voice": "room", "seed": 172, "style": "涙を込めて、震えながら。", "text": "[tearful, trembling]これで、やっと……私、重くなった。", "candidates": [172, 183, 194] },
+    "true_3": { "voice": "room", "seed": 173, "style": "温かく、約束するように。", "text": "[gentle, smiling]また、来てね。<soft>いつでも、この軽い部屋で、待ってるから。</soft>" }
+  }
+}

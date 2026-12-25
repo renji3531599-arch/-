@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <title>軽い部屋 — あまりにも軽い脱出</title>
+  <meta name="description" content="あまりにも軽い部屋。ここは、ゲームよりも軽い。" />
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="hud">
+    <div id="brand">軽い部屋</div>
+    <div id="counter">出口 0/5</div>
+    <div class="hud-right">
+      <button id="indexBtn" title="目録">目録</button>
+      <button id="muteBtn" title="音">♪</button>
+    </div>
+  </div>
+
+  <main id="stage"></main>
+  <div id="choices"></div>
+
+  <div id="door" class="door" title="ドア"></div>
+  <div id="hidden" class="hidden-dot" title=""></div>
+  <div id="ladder" class="ladder"></div>
+  <div id="hint" class="hint"></div>
+
+  <div id="start" class="start-screen">
+    <div class="start-inner">
+      <p class="start-kicker">あまりにも軽い</p>
+      <h1 class="start-title">部屋</h1>
+      <button id="begin">（そこに、手を触れる）</button>
+      <p class="start-foot">音が出ます（irodori-tts）。ヘッドホンを推奨。</p>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

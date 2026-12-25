@@ -1,0 +1,6 @@
+tts/raw/
+tts/samples/
+tts/zips/
+audio/lines/
+node_modules/
+*.voice.gguf
